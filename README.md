@@ -2,6 +2,8 @@
 
 Shadow Quest is a 2D HCI prototype. Explore a single maze, collect three embers, and reach the gate. Each ember adds 100 points. Spikes cost one of your three lives and send you back to the entrance while keeping collected embers. The run ends when you reach the open gate or lose your last life.
 
+![Shadow Quest main menu with Start Game, Instructions, and Exit Game buttons](docs/screenshots/main-menu.png)
+
 ## Play in a browser
 
 [Play Shadow Quest on GitHub Pages](https://mohamed2ze.github.io/shadow-quest/) using a keyboard and a WebGL 2 browser. In the web build, confirming Exit ends the game and offers a way back to the main menu.
@@ -10,10 +12,10 @@ To build and run the same web export in Docker, use the commands below from the 
 
 ```sh
 docker build -t shadow-quest .
-docker run --rm -p 127.0.0.1:8080:8080 shadow-quest
+docker run --rm -p 127.0.0.1:8090:8080 shadow-quest
 ```
 
-Open [http://localhost:8080](http://localhost:8080). GitHub Actions uses the same Docker build to test and export the site when changes land on `main`.
+Open [http://localhost:8090](http://localhost:8090). GitHub Actions uses the same Docker build to test and export the site when changes land on `main`.
 
 ## Run the project
 
@@ -41,6 +43,10 @@ godot --path .
 | User control | Players can pause and resume with Esc or buttons, restart a run, return to the main menu, or exit. Pausing freezes movement and the maze animation. |
 | Consistency | Menus reuse the same typography, button states, keyboard navigation, and confirmation layout. Instructions use symbols and colors that match the maze. |
 | Simplicity | One level, one objective, and a few controls keep the focus on interaction. |
+
+![Maze after collecting an ember, with 100 points and three lives shown in the sidebar](docs/screenshots/gameplay.png)
+
+![Restart confirmation with Cancel and Restart buttons over the paused maze](docs/screenshots/restart-confirmation.png)
 
 ## End-to-end smoke test
 
