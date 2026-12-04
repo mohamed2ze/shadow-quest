@@ -25,13 +25,18 @@ RUN set -eu; \
     rm -f /tmp/godot.zip /tmp/templates.tpz "/tmp/Godot_v4.6.3-stable_linux.$godot_arch"
 
 FROM toolchain AS build
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/* \
+    && install -d -o 65532 -g 65532 /game /web /home/godot "$XDG_DATA_HOME/godot/app_userdata"
+ENV HOME=/home/godot
 WORKDIR /game
-COPY project.godot export_presets.cfg main.tscn *.gd *.gd.uid ./
-COPY assets/ ./assets/
-COPY tests/ ./tests/
+COPY --chown=65532:65532 project.godot export_presets.cfg main.tscn *.gd *.gd.uid ./
+COPY --chown=65532:65532 assets/ ./assets/
+COPY --chown=65532:65532 tests/ ./tests/
+USER 65532:65532
 RUN godot --headless --editor --import --quit \
     && godot --headless --script res://tests/smoke.gd \
-    && mkdir /web \
     && godot --headless --export-release Web /web/index.html \
     && test -s /web/index.wasm \
     && test -s /web/index.pck \
