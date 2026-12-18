@@ -1,0 +1,20 @@
+{
+  "name": "Shadow Quest (Godot 4.6.3)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "workspaceFolder": "/game",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/game,type=bind",
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "godot --headless --editor --import --quit",
+  "customizations": {
+    "vscode": {
+      "extensions": ["geequlim.godot-tools"],
+      "settings": {
+        "godotTools.editorPath.godot4": "/usr/local/bin/godot"
+      }
+    }
+  }
+}
