@@ -439,7 +439,7 @@ func _card(parent: Control, location: Vector2, dimensions: Vector2,
 
 
 func _text(parent: Control, content: String, location: Vector2, dimensions: Vector2,
-		points: int, color := TEXT, font: Font = FONT, wrap := false,
+		points: int, color := TEXT, font: Font = FONT, wrapped := false,
 		alignment := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var label := Label.new()
 	label.position = location
@@ -449,7 +449,7 @@ func _text(parent: Control, content: String, location: Vector2, dimensions: Vect
 	label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", points)
 	label.add_theme_color_override("font_color", color)
-	if wrap:
+	if wrapped:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(label)
 	return label
