@@ -13,7 +13,8 @@
     "vscode": {
       "extensions": ["geequlim.godot-tools"],
       "settings": {
-        "godotTools.editorPath.godot4": "/usr/local/bin/godot"
+        "godotTools.editorPath.godot4": "/usr/local/bin/godot",
+        "godotTools.lsp.headless": true
       }
     }
   }
